@@ -107,3 +107,7 @@ Before applying results:
 The HTTP service also provides [`GET /supported`](docs/api.md#get-supported) for supported inputs and [`GET /healthz`](docs/api.md#get-healthz) for liveness and readiness checks.
 
 The public API follows the shape of the [MySQL Operator Calculator](https://github.com/Tusamarco/mysqloperatorcalculator), but uses MongoDB-specific sizing rules. MySQL features such as dimension `998` and automatic connection sizing are not supported.
+
+## License
+
+Licensed under the [Apache License, Version 2.0](LICENSE).
