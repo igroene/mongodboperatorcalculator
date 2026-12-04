@@ -20,7 +20,7 @@ Two inputs are especially important:
 
 ## Quick start
 
-Requires **Go 1.21 or newer** and `curl`.
+Requires **Go 1.24 or newer** and `curl`.
 
 ### 1. Build and start the service
 

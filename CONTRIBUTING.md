@@ -4,7 +4,7 @@
 
 ## Verification
 
-Use Go 1.21 or newer. Before opening a pull request, format the code and run the checks:
+Use Go 1.24 or newer. Before opening a pull request, format the code and run the checks:
 
 ```bash
 gofmt -w src
