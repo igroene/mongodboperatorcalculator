@@ -84,7 +84,7 @@ Malformed requests use a separate `error` object. See [error formats](docs/api.m
 
 ## Apply results to the operator
 
-**Neither output format is an apply-ready Kubernetes manifest.** Follow the [Percona Operator mapping guide](docs/operator.md) to copy the values into your custom resource; it includes a replica-set YAML fragment.
+**Neither output format is an apply-ready Kubernetes manifest.** Follow the [Percona Operator mapping guide](docs/operator.md) to copy the values into your custom resource; it includes an example replica-set custom resource.
 
 Before applying results:
 
