@@ -1,9 +1,17 @@
 package mongodboperatorcalculator
 
 import (
+	"regexp"
 	"strings"
 	"testing"
 )
+
+func TestVersionIsSemverTag(t *testing.T) {
+	semverTag := regexp.MustCompile(`^v(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(-[0-9A-Za-z.-]+)?$`)
+	if !semverTag.MatchString(VERSION) {
+		t.Fatalf("VERSION %q is not a semver tag such as v1.2.3", VERSION)
+	}
+}
 
 func TestConfigurationCatalog(t *testing.T) {
 	var c Configuration
