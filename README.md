@@ -102,7 +102,8 @@ Before applying results:
 | Apply results to a custom resource | [Percona Operator mapping](docs/operator.md) |
 | Try sharded clusters, dedicated mode, backup, or error cases | [Complete examples](docs/examples.md) |
 | Embed the calculator in Go | [Go library guide](docs/go-library.md) |
-| Run checks or update output examples | [Contributing](CONTRIBUTING.md) |
+| Pin a release or check which exports are public API | [Versioning and public API](docs/go-library.md#versioning-and-public-api) |
+| Run checks, update output examples, or cut a release | [Contributing](CONTRIBUTING.md) |
 
 The HTTP service also provides [`GET /supported`](docs/api.md#get-supported) for supported inputs and [`GET /healthz`](docs/api.md#get-healthz) for liveness and readiness checks.
 

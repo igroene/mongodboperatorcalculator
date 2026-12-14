@@ -42,3 +42,31 @@ git diff -- README.md docs
 ```
 
 The existing `-update-readme` flag is retained for compatibility. It updates marked responses in all scanned documentation files, not just the README. Also review unmarked excerpts and the [operator mapping](docs/operator.md) if their values are affected.
+
+## Releasing
+
+Version numbers follow the rules in [Versioning and public API](docs/go-library.md#versioning-and-public-api). Every release is a tag, and the tag must match the `VERSION` constant in `src/mongodboperatorcalculator/Constants.go`. CI fails a tag push when they differ.
+
+1. Set `VERSION` to the new version, for example `v0.4.0`, in a pull request together with the changes it releases.
+2. After the pull request is merged, tag the merge commit and push the tag:
+
+   ```bash
+   git switch main
+   git pull
+   git tag -a v0.4.0 -m v0.4.0
+   git push origin v0.4.0
+   ```
+
+3. Create a GitHub release from the tag. List changes to the public API and sizing assumptions in the notes, then the other changes:
+
+   ```bash
+   gh release create v0.4.0 --verify-tag --generate-notes
+   ```
+
+4. Confirm the Go module proxy resolves the version:
+
+   ```bash
+   GOPROXY=https://proxy.golang.org go list -m github.com/igroene/mongodboperatorcalculator@v0.4.0
+   ```
+
+Never move or delete a published tag. The module proxy caches it, so fix a bad release with a new version.
