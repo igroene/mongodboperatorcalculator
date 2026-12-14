@@ -6,10 +6,25 @@ import (
 	"testing"
 )
 
+var semverTag = regexp.MustCompile(`^v(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)` +
+	`(-(0|[1-9]\d*|\d*[A-Za-z-][0-9A-Za-z-]*)(\.(0|[1-9]\d*|\d*[A-Za-z-][0-9A-Za-z-]*))*)?$`)
+
 func TestVersionIsSemverTag(t *testing.T) {
-	semverTag := regexp.MustCompile(`^v(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(-[0-9A-Za-z.-]+)?$`)
 	if !semverTag.MatchString(VERSION) {
 		t.Fatalf("VERSION %q is not a semver tag such as v1.2.3", VERSION)
+	}
+}
+
+func TestSemverTagPattern(t *testing.T) {
+	for _, tag := range []string{"v0.3.0", "v1.10.0", "v0.4.0-0", "v0.4.0-rc.1", "v0.4.0-alpha-1.0a", "v0.4.0-0a", "v0.4.0--"} {
+		if !semverTag.MatchString(tag) {
+			t.Errorf("%q rejected, want accepted", tag)
+		}
+	}
+	for _, tag := range []string{"0.3.0", "v0.3", "v01.0.0", "v0.4.0-", "v0.4.0-01", "v0.4.0-alpha..1", "v0.4.0-.1", "v0.4.0-rc.", "v0.4.0-rc.01", "v0.4.0+build"} {
+		if semverTag.MatchString(tag) {
+			t.Errorf("%q accepted, want rejected", tag)
+		}
 	}
 }
 
