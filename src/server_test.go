@@ -3,6 +3,7 @@ package main
 import (
 	"bytes"
 	"context"
+	"encoding/json"
 	"io"
 	"log"
 	"net"
@@ -11,6 +12,8 @@ import (
 	"strings"
 	"testing"
 	"time"
+
+	MO "github.com/igroene/mongodboperatorcalculator/src/mongodboperatorcalculator"
 )
 
 func post(body string) *httptest.ResponseRecorder {
@@ -35,6 +38,20 @@ func TestRoutesMethodRestrictions(t *testing.T) {
 		if res.Code != http.StatusMethodNotAllowed || res.Header().Get("Allow") != tc.allow {
 			t.Fatalf("%s %s: status=%d allow=%q", tc.method, tc.path, res.Code, res.Header().Get("Allow"))
 		}
+	}
+}
+
+func TestSupportedReturnsMongoDBVersionRange(t *testing.T) {
+	req := httptest.NewRequest(http.MethodGet, "/supported", nil)
+	res := httptest.NewRecorder()
+	routes(newLogger("ERROR")).ServeHTTP(res, req)
+	var conf MO.Configuration
+	if err := json.Unmarshal(res.Body.Bytes(), &conf); err != nil {
+		t.Fatalf("status=%d body=%s: %v", res.Code, res.Body.String(), err)
+	}
+	want := MO.Versions{Min: MO.MongoDBMinSupported, Max: MO.MongoDBMaxSupported}
+	if res.Code != http.StatusOK || conf.MongoDBVersions != want {
+		t.Fatalf("status=%d mongodbversions=%+v, want %+v", res.Code, conf.MongoDBVersions, want)
 	}
 }
 

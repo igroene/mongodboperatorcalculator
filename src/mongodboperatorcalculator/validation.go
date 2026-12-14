@@ -29,8 +29,10 @@ func validateRequest(r ConfigurationRequest, conf Configuration) error {
 	if r.Connections > MaxConnections {
 		return fmt.Errorf("connections must be at most %d", MaxConnections)
 	}
-	if err := validateVersion(r.MongoDBVersion, conf.MongoDBVersions); err != nil {
-		return err
+	if r.MongoDBVersion != (Version{}) {
+		if err := validateVersion(r.MongoDBVersion, conf.MongoDBVersions); err != nil {
+			return err
+		}
 	}
 	if math.IsNaN(r.ProviderCostPct) || r.ProviderCostPct < 0 || r.ProviderCostPct >= 1 {
 		return fmt.Errorf("providercostpct must be greater than or equal to 0 and less than 1")

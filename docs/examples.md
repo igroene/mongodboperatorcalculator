@@ -1108,7 +1108,7 @@ The response has HTTP status `422`:
 
 ## Invalid Request Example
 
-A request that decodes but fails validation. `mongodbversion` is missing, so it is echoed with zero values:
+A request that decodes but fails validation. `mongodbversion` is below the supported range, so the request is echoed unchanged:
 
 <!-- request:invalid -->
 ```json
@@ -1116,7 +1116,8 @@ A request that decodes but fails validation. `mongodbversion` is missing, so it 
   "dbtype": "replica_set",
   "dimension": {"id": 4},
   "loadtype": {"id": 2},
-  "connections": 100
+  "connections": 100,
+  "mongodbversion": {"major": 6, "minor": 0, "patch": 0}
 }
 ```
 
@@ -1128,7 +1129,7 @@ The response has HTTP status `400`:
   "message": {
     "type": 5001,
     "name": "Invalid request",
-    "text": "unsupported MongoDB version 0.0.0; supported range is 7.0.0 to 8.99.99"
+    "text": "unsupported MongoDB version 6.0.0; supported range is 7.0.0 to 8.99.99"
   },
   "incoming": {
     "dbtype": "replica_set",
@@ -1156,7 +1157,7 @@ The response has HTTP status `400`:
     "connections": 100,
     "output": "",
     "mongodbversion": {
-      "major": 0,
+      "major": 6,
       "minor": 0,
       "patch": 0
     },

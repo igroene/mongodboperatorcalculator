@@ -18,6 +18,13 @@ type Versions struct {
 	Min Version `json:"min"`
 	Max Version `json:"max"`
 }
+
+// MongoDBMinSupported and MongoDBMaxSupported bound the accepted mongodbversion.
+var (
+	MongoDBMinSupported = Version{7, 0, 0}
+	MongoDBMaxSupported = Version{8, 99, 99}
+)
+
 type ResponseMessage struct {
 	MType int    `json:"type"`
 	MName string `json:"name"`
@@ -112,7 +119,7 @@ func (c *Configuration) Init() {
 	c.DBType = []string{DbTypeReplicaSet, DbTypeShardedCluster}
 	c.Output = []string{ResultOutputFormatHuman, ResultOutputFormatJson}
 	c.Connections = []int{50, 100, 200, 500, 1000, 2000}
-	c.MongoDBVersions = Versions{Version{7, 0, 0}, Version{8, 99, 99}}
+	c.MongoDBVersions = Versions{MongoDBMinSupported, MongoDBMaxSupported}
 	c.Dimension = []Dimension{
 		{Id: 1, Name: "XSmall", Cpu: 600, Memory: "1Gi", MemoryBytes: 1 * gib},
 		{Id: 2, Name: "Small", Cpu: 800, Memory: "2Gi", MemoryBytes: 2 * gib},

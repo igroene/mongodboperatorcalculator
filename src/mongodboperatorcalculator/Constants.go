@@ -1,7 +1,7 @@
 package mongodboperatorcalculator
 
 const (
-	VERSION = "v0.3.0"
+	VERSION = "v0.3.1"
 
 	// OperatorVersion is the Percona Operator for MongoDB release whose
 	// runtime behavior the calculator output is verified against.
