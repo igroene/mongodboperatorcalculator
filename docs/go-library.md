@@ -114,6 +114,7 @@ Releases are tagged with [semantic versions](https://semver.org/), and the tag a
 - Methods on `MongoDBOperatorCalculator` (`Init`, `GetCalculate`, `GetFamily`, `GetJSONOutput`, `GetHumanOutput`, `GetSupportedLayouts`), on `Configuration` (`Init`, `Families`, `GetDimensionByID`, `GetLoadByID`, `ResolveDimension`), and `Dimension.ConvertMemoryToBytes`.
 - Identifier constants: `DbType*`, `LoadType*`, `DimensionOpen`, `DimensionConnectionDriven`, `FamilyType*`, `GroupName*`, `ResultOutputFormat*`, and the message codes `OkI`, `ClosetolimitI`, `OverutilizingI`, `ErrorexecI`, `ConnectionRecalculated`, and `ResourcesRecalculated`.
 - Input limits: `MaxDimensionCPU`, `MaxDimensionMemory`, `MaxConnections`, `MaxMongosCount`, and `DefaultMongosCount`.
+- The supported MongoDB version range: `MongoDBMinSupported` and `MongoDBMaxSupported`. Widening the range is an addition; narrowing it is a breaking change.
 - Group and parameter names inside the returned families, such as `net.maxIncomingConnections`.
 
 **Sizing assumptions.** The names are stable, but the values are model inputs that can be tuned in any minor release:

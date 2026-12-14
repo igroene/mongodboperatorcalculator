@@ -47,16 +47,16 @@ All calculator inputs are passed as a JSON request to `POST /calculator` or thro
 | `dimension.memory` | string | Conditional | Total pod memory for dimension `999`, for example `8Gi`, `8G`, `4096Mi`, or `8589934592`. For predefined dimensions it may be omitted or must match the catalog value. |
 | `loadtype.id` | integer | Yes | Workload profile `1` through `4`. |
 | `connections` | integer | Yes | Peak simultaneously open client connections, including idle driver-pool sockets, from `1` to `1000000`. Every connection receives the selected workload's CPU and memory allowance. For replica sets, use the count on the busiest member, including driver monitoring sockets from every application instance; for sharded clusters, use the total across all `mongos`. See [Choosing the connection count](sizing.md#choosing-the-connection-count). |
-| `mongodbversion.major` | integer | Yes | Supported major version: `7` or `8`. |
-| `mongodbversion.minor` | integer | Yes | MongoDB minor version, `0` to `99`. |
-| `mongodbversion.patch` | integer | Yes | MongoDB patch version, `0` to `99`. |
+| `mongodbversion.major` | integer | No | Supported major version: `7` or `8`. |
+| `mongodbversion.minor` | integer | No | MongoDB minor version, `0` to `99`. |
+| `mongodbversion.patch` | integer | No | MongoDB patch version, `0` to `99`. |
 | `providercostpct` | float | No | Fraction of the dimension reserved for platform overhead. For example, `0.12` reserves 12%. Default is `0`. Must be at least `0` and less than `1`. |
 | `mongodbdedicated` | boolean | No | When `true`, omit PMM so `mongod` gets the whole pod budget except PBM. Valid only for `replica_set`. Default is `false`. See [Dedicated Mode](sizing.md#dedicated-mode). |
 | `backup.enabled` | boolean | No | When `true`, add a PBM agent sidecar to shard and config-server `mongod` pods. Default is `false`. |
 | `guaranteedqos` | boolean | No | When `true`, every container the calculator emits gets requests equal to limits. See [Requests and limits](sizing.md#requests-and-limits) for what else Guaranteed QoS needs. Default is `false`. |
 | `mongos.count` | integer | No | Number of `mongos` pods sharing the client connections, `1` to `100`. Valid only for `sharded_cluster`. Default is `3`, the size in the operator's sample custom resource. |
 
-The MongoDB version is checked against the accepted range (`7.0.0` to `8.99.99`). The check is numeric only: it does not mean every release in that range has been tested. The version does not change the generated values yet.
+`mongodbversion` is optional. If you send it, it must be within the accepted range (`7.0.0` to `8.99.99`), which `GET /supported` returns as `mongodbversions` and Go code can read from `MongoDBMinSupported` and `MongoDBMaxSupported`. The check is numeric only: it does not mean every release in that range has been tested. If you leave it out, or send `0.0.0`, it is not validated. The version does not change the generated values yet, so the same request gives the same answer with or without it.
 
 ### Memory Quantities
 

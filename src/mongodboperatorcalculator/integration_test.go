@@ -202,6 +202,30 @@ func TestBackupAddsPBMAgentToShardAndConfigServer(t *testing.T) {
 	}
 }
 
+func TestMongoDBVersionIsOptionalAndDoesNotChangeOutput(t *testing.T) {
+	var conf Configuration
+	conf.Init()
+	run := func(v Version) (ResponseMessage, map[string]Family, error) {
+		var c MongoDBOperatorCalculator
+		c.Init(ConfigurationRequest{DBType: DbTypeShardedCluster, Dimension: Dimension{Id: 4}, LoadType: LoadType{Id: 2}, Connections: 100, MongoDBVersion: v}, conf)
+		err, msg, f := c.GetCalculate()
+		return msg, f, err
+	}
+	wantMsg, want, err := run(Version{})
+	if err != nil {
+		t.Fatalf("omitted version: %v", err)
+	}
+	for _, v := range []Version{MongoDBMinSupported, {8, 0, 0}, MongoDBMaxSupported} {
+		msg, f, err := run(v)
+		if err != nil {
+			t.Fatalf("%+v: %v", v, err)
+		}
+		if msg != wantMsg || !reflect.DeepEqual(f, want) {
+			t.Errorf("%+v: output differs from omitted version", v)
+		}
+	}
+}
+
 func TestInvalidRequestsAreEchoedUnchanged(t *testing.T) {
 	base := ConfigurationRequest{DBType: DbTypeReplicaSet, Dimension: Dimension{Id: 4}, LoadType: LoadType{Id: 2}, Connections: 10, MongoDBVersion: Version{8, 0, 0}}
 	cases := []struct {
@@ -214,6 +238,8 @@ func TestInvalidRequestsAreEchoedUnchanged(t *testing.T) {
 		{"missing dimension", func(r *ConfigurationRequest) { r.Dimension.Id = 0 }, "dimension is required"},
 		{"version range", func(r *ConfigurationRequest) { r.MongoDBVersion = Version{8, 500, -1} }, "unsupported MongoDB version"},
 		{"version major", func(r *ConfigurationRequest) { r.MongoDBVersion = Version{6, 0, 0} }, "unsupported MongoDB version"},
+		{"version below min", func(r *ConfigurationRequest) { r.MongoDBVersion = Version{6, 99, 99} }, "unsupported MongoDB version"},
+		{"version above max", func(r *ConfigurationRequest) { r.MongoDBVersion = Version{9, 0, 0} }, "unsupported MongoDB version"},
 		{"output", func(r *ConfigurationRequest) { r.Output = "xml" }, "unsupported output"},
 		{"dbtype", func(r *ConfigurationRequest) { r.DBType = "standalone" }, "unsupported dbtype"},
 		{"connections", func(r *ConfigurationRequest) { r.Connections = 0 }, "greater than zero"},
